@@ -1,0 +1,101 @@
+name: Build & Publish Extension Release
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    name: Package and Publish Extension
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Read Version from manifest.json
+        id: get_version
+        run: |
+          VERSION=$(node -p "require('./manifest.json').version")
+          echo "VERSION=$VERSION" >> $GITHUB_ENV
+          echo "SHORT_SHA=$(git rev-parse --short HEAD)" >> $GITHUB_ENV
+
+      - name: Package Extension Archive
+        run: |
+          mkdir -p dist
+          zip -r "dist/ewu-buddy-v${{ env.VERSION }}.zip" \
+            manifest.json \
+            content/ \
+            popup/ \
+            pages/ \
+            background/ \
+            lib/ \
+            icons/ \
+            README.md \
+            LICENSE \
+            -x "*.DS_Store" "*Thumbs.db"
+
+      - name: Generate Release Notes & Caption
+        id: release_notes
+        run: |
+          cat << 'EOF' > release_notes.md
+          <div align="center">
+
+          ## ⚡ EWU Buddy v${{ env.VERSION }} — Production Release
+
+          *Smart Student Portal Assistant for East West University (`portal.ewubd.edu`)*
+
+          ![Manifest V3](https://img.shields.io/badge/Manifest-V3-d94e34?style=flat-square)
+          ![Version](https://img.shields.io/badge/Version-${{ env.VERSION }}-0284c7?style=flat-square)
+          ![Platform](https://img.shields.io/badge/Platform-Chrome_|_Brave_|_Edge_|_Android-10b981?style=flat-square)
+
+          </div>
+
+          ---
+
+          ### ✨ Highlights in This Release
+
+          | Feature | What It Does |
+          | :--- | :--- |
+          | ⚡ **Smart Captcha Helper** | Automatically solves login math captchas on the EWU portal. |
+          | 📅 **Routine & Schedule Generator** | Builds weekly timetables with PNG, PDF, and `.ics` calendar exports. |
+          | 🎯 **10-Column Advising Suite** | Sticky headers, live seat counts (`Left`), color-coded availability, search, and **Available only** filter. |
+          | 📋 **Course Planner** | Interactive semester planning with automatic time-conflict detection. |
+          | 📚 **Offered Courses Enhancer** | Sticky headers, quick filtering, instructor email links, and PDF export. |
+
+          ---
+
+          ### 📥 Quick Installation
+
+          - **🖥️ Desktop (Chrome / Brave / Edge)**:
+            1. Download `ewu-buddy-v${{ env.VERSION }}.zip` from **Assets** below and extract it.
+            2. Open `chrome://extensions/` (or `brave://extensions/`) and enable **Developer mode**.
+            3. Click **Load unpacked** and select the extracted folder.
+          - **📱 Android (Kiwi / Quetta Browser)**:
+            1. Download `ewu-buddy-v${{ env.VERSION }}.zip` from **Assets** below.
+            2. Open **Extensions**, enable **Developer mode**, and tap **+ (from .zip)** to select the downloaded file.
+
+          ---
+
+          > [!NOTE]
+          > For support or license inquiries, contact [@AftabKabir](https://t.me/AftabKabir).
+          EOF
+
+      - name: Create or Update GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.VERSION }}
+          name: "⚡ EWU Buddy v${{ env.VERSION }} — Production Build (${{ env.SHORT_SHA }})"
+          body_path: release_notes.md
+          files: dist/ewu-buddy-v${{ env.VERSION }}.zip
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

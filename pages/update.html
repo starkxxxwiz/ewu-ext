@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EWU Buddy — Update Required</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070c18;
+      --card-bg: rgba(11, 17, 32, 0.62);
+      --card-surface: rgba(18, 28, 48, 0.48);
+      --border: rgba(255, 255, 255, 0.13);
+      --border-focus: #38bdf8;
+      --ewu-brick: #d94e34;
+      --ewu-brick-dark: #b91c1c;
+      --ewu-brick-hover: #ea580c;
+      --ewu-navy: #0f172a;
+      --ewu-blue: #0284c7;
+      --ewu-blue-subtle: rgba(2, 132, 199, 0.14);
+      --emerald: #10b981;
+      --emerald-subtle: rgba(16, 185, 129, 0.14);
+      --rose: #ef4444;
+      --rose-subtle: rgba(239, 68, 68, 0.14);
+      --amber: #f59e0b;
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg-dark);
+      color: var(--text);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Responsive Cinematic Background Slideshow */
+    .bg-slideshow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: #060b17;
+    }
+
+    .bg-slide {
+      position: absolute;
+      top: -5%;
+      left: -5%;
+      width: 110%;
+      height: 110%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      filter: brightness(0.95) contrast(1.06) saturate(1.1);
+      transition: opacity 1.8s cubic-bezier(0.4, 0, 0.2, 1), transform 9s cubic-bezier(0.25, 1, 0.5, 1);
+      transform: scale(1.0);
+      will-change: transform, opacity;
+    }
+
+    .bg-slide.active {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+
+    /* Direction variations for organic cinematic motion */
+    .bg-slide.motion-zoom-out {
+      transform: scale(1.07);
+    }
+    .bg-slide.motion-zoom-out.active {
+      transform: scale(1.0);
+    }
+
+    .bg-slide.motion-pan-right {
+      transform: scale(1.04) translate(-1.2%, 0);
+    }
+    .bg-slide.motion-pan-right.active {
+      transform: scale(1.04) translate(1.2%, 0);
+    }
+
+    /* Show landscape images on desktop / wide screens */
+    .bg-slide.landscape {
+      display: block;
+    }
+    .bg-slide.portrait {
+      display: none;
+    }
+
+    /* Show portrait vertical images on mobile / portrait screens */
+    @media (max-width: 768px), (orientation: portrait) {
+      .bg-slide.landscape {
+        display: none !important;
+      }
+      .bg-slide.portrait {
+        display: block !important;
+        background-position: center top;
+      }
+    }
+
+    .bg-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      background: 
+        radial-gradient(ellipse at 50% 8%, rgba(217, 78, 52, 0.16) 0%, rgba(8, 14, 28, 0.38) 50%, rgba(5, 9, 18, 0.76) 100%),
+        linear-gradient(180deg, rgba(6, 11, 23, 0.24) 0%, rgba(7, 13, 26, 0.74) 100%);
+      pointer-events: none;
+    }
+
+    /* Ambient Glow Spots */
+    .glow-orb-1 {
+      position: fixed;
+      top: 10%;
+      right: 12%;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 78, 52, 0.18) 0%, transparent 70%);
+      filter: blur(60px);
+      z-index: 1;
+      pointer-events: none;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    .glow-orb-2 {
+      position: fixed;
+      bottom: 10%;
+      left: 12%;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(2, 132, 199, 0.18) 0%, transparent 70%);
+      filter: blur(70px);
+      z-index: 1;
+      pointer-events: none;
+      animation: floatOrb 15s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-25px, 20px) scale(1.08); }
+      100% { transform: translate(20px, -25px) scale(0.95); }
+    }
+
+    .page-wrapper {
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .update-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 
+        0 24px 50px -10px rgba(0, 0, 0, 0.7),
+        0 0 35px rgba(217, 78, 52, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 0 24px rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      max-width: 500px;
+      width: 100%;
+      padding: 32px 28px;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .update-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      background: linear-gradient(90deg, transparent, #d94e34, #0284c7, transparent);
+    }
+
+    /* Brand Header */
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .brand-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 16px rgba(59, 130, 246, 0.25), 0 2px 8px rgba(0, 0, 0, 0.4);
+      border: 1.2px solid rgba(255, 255, 255, 0.14);
+      background: #0b1120;
+    }
+
+    .brand-icon-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 11px;
+    }
+
+    .brand-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #ffffff;
+      text-align: left;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      font-weight: 600;
+      color: #94a3b8;
+      text-align: left;
+      margin-top: 2px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 20px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      background: rgba(217, 78, 52, 0.2);
+      border: 1px solid rgba(217, 78, 52, 0.45);
+      color: #fda4af;
+      box-shadow: 0 0 12px rgba(217, 78, 52, 0.2);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 8px #ef4444;
+      animation: pulseAnim 1.8s infinite;
+    }
+
+    @keyframes pulseAnim {
+      0% { transform: scale(0.9); opacity: 0.6; }
+      50% { transform: scale(1.3); opacity: 1; }
+      100% { transform: scale(0.9); opacity: 0.6; }
+    }
+
+    /* Hero Icon */
+    .icon-wrapper {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(217, 78, 52, 0.22), rgba(2, 132, 199, 0.25));
+      border: 1.2px solid rgba(217, 78, 52, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fda4af;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 0 20px rgba(217, 78, 52, 0.25);
+    }
+
+    h1 {
+      font-size: 19.5px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    /* Version Transition Bar */
+    .version-container {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(8, 14, 26, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 6px 14px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .ver-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .ver-pill.old {
+      background: rgba(148, 163, 184, 0.15);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .ver-arrow {
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+    }
+
+    .ver-pill.new {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    /* Changelog Card */
+    .changelog-box {
+      background: rgba(8, 14, 26, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: left;
+      margin-bottom: 18px;
+      max-height: 160px;
+      overflow-y: auto;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .changelog-box::-webkit-scrollbar { width: 4px; }
+    .changelog-box::-webkit-scrollbar-track { background: transparent; }
+    .changelog-box::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 4px; }
+
+    .changelog-header {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fda4af;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 8px;
+    }
+
+    .changelog-content {
+      font-size: 12px;
+      color: #e2e8f0;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    /* Sleek, Modern, Minimal Buttons */
+    .btn-update {
+      width: 100%;
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #d94e34 0%, #b91c1c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      color: #ffffff;
+      font-size: 13.8px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: all 0.18s ease;
+      touch-action: manipulation;
+      box-shadow: 0 4px 16px -2px rgba(185, 28, 28, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-update:hover {
+      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px -2px rgba(234, 88, 12, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+    }
+
+    .btn-update:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px -2px rgba(185, 28, 28, 0.4);
+    }
+
+    .footer-note {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      margin-top: 15px;
+      line-height: 1.5;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 14px;
+      font-size: 12px;
+    }
+
+    .footer-links a {
+      color: #fda4af;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    /* Mobile Responsive Optimizations */
+    @media (max-width: 600px) {
+      .page-wrapper {
+        padding: 20px 14px;
+        min-height: 100vh;
+        min-height: 100dvh;
+        justify-content: center;
+      }
+
+      .bg-overlay {
+        background: 
+          radial-gradient(ellipse at 50% 12%, rgba(217, 78, 52, 0.2) 0%, rgba(8, 14, 28, 0.38) 45%, rgba(5, 9, 18, 0.72) 100%),
+          linear-gradient(180deg, rgba(6, 11, 23, 0.22) 0%, rgba(7, 13, 26, 0.65) 100%);
+      }
+
+      .update-card {
+        padding: 24px 18px;
+        border-radius: 18px;
+        max-width: 420px;
+        background: rgba(11, 18, 32, 0.68);
+        backdrop-filter: blur(20px) saturate(200%);
+        -webkit-backdrop-filter: blur(20px) saturate(200%);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 
+          0 18px 40px -8px rgba(0, 0, 0, 0.7),
+          0 0 30px rgba(217, 78, 52, 0.16),
+          inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      }
+
+      h1 { font-size: 17.5px; margin-bottom: 10px; }
+      .brand-title { font-size: 14.5px; }
+      .brand-subtitle { font-size: 10.5px; }
+      .status-badge { font-size: 9.5px; padding: 4px 9px; }
+      .icon-wrapper { width: 56px; height: 56px; margin-bottom: 10px; }
+      .icon-badge { width: 48px; height: 48px; border-radius: 13px; }
+      .version-container { padding: 5px 12px; margin-bottom: 13px; }
+      .ver-pill { font-size: 11px; padding: 2.5px 7px; }
+      .desc { font-size: 12.5px; margin-bottom: 15px; }
+      .changelog-box { padding: 12px; max-height: 140px; margin-bottom: 15px; }
+      .btn-update { padding: 11px 16px; font-size: 13px; border-radius: 10px; }
+      .footer-note { font-size: 11px; margin-top: 13px; }
+      .footer-links { margin-top: 12px; font-size: 11.5px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Responsive Background Slideshow (Landscape on desktop, Portrait on mobile) -->
+  <div class="bg-slideshow" id="bgSlideshow">
+    <!-- Landscape Slides (Desktop / Wide) -->
+    <div class="bg-slide landscape active" style="background-image: url('images/ewu_campus_day.jpg');"></div>
+    <div class="bg-slide landscape motion-zoom-out" style="background-image: url('images/ewu_campus_exhibition.jpg');"></div>
+    <div class="bg-slide landscape motion-pan-right" style="background-image: url('images/ewu_campus_plaza.jpg');"></div>
+    <div class="bg-slide landscape" style="background-image: url('images/ewu_campus_front.jpg');"></div>
+    <div class="bg-slide landscape motion-zoom-out" style="background-image: url('images/ewu_campus_aerial.jpg');"></div>
+
+    <!-- Portrait Slides (Mobile / Portrait) -->
+    <div class="bg-slide portrait active" style="background-image: url('images/ewu_campus_sunset.jpg');"></div>
+    <div class="bg-slide portrait motion-zoom-out" style="background-image: url('images/ewu_campus_facade.jpg');"></div>
+    <div class="bg-slide portrait motion-pan-right" style="background-image: url('images/ewu_campus_entrance_portrait.jpg');"></div>
+    <div class="bg-slide portrait" style="background-image: url('images/ewu_campus_day_portrait.jpg');"></div>
+    <div class="bg-slide portrait motion-zoom-out" style="background-image: url('images/ewu_campus_exhibition_portrait.jpg');"></div>
+  </div>
+  <div class="bg-overlay"></div>
+  <div class="glow-orb-1"></div>
+  <div class="glow-orb-2"></div>
+
+  <div class="page-wrapper">
+    <div class="update-card">
+      <div class="brand-header">
+        <div class="brand-meta">
+          <div class="brand-logo">
+            <img src="../icons/icon128.png" alt="EWU Buddy Icon" class="brand-icon-img" />
+          </div>
+          <div>
+            <div class="brand-title">EWU Buddy</div>
+            <div class="brand-subtitle">East West University &bull; Portal Assistant</div>
+          </div>
+        </div>
+
+        <div class="status-badge">
+          <span class="pulse-dot"></span>
+          <span>Update Required</span>
+        </div>
+      </div>
+
+      <div class="icon-wrapper">
+        <div class="icon-badge">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 16 12 12 8 16"/>
+            <line x1="12" y1="12" x2="12" y2="21"/>
+            <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+          </svg>
+        </div>
+      </div>
+
+      <h1 id="updateTitle">Extension Update Required</h1>
+      
+      <div class="version-container">
+        <span class="ver-pill old" id="currentVerText">v1.2.0</span>
+        <div class="ver-arrow">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </div>
+        <span class="ver-pill new" id="latestVerText">v1.2.1</span>
+      </div>
+
+      <p class="desc" id="updateDesc">A critical update of EWU Buddy is required to ensure full compatibility with recent East West University student portal updates.</p>
+
+      <div class="changelog-box" id="changelogSection" style="display:none;">
+        <div class="changelog-header">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+          <span>What's New in this Release</span>
+        </div>
+        <div class="changelog-content" id="changelogText"></div>
+      </div>
+
+      <a href="https://github.com/starkxxxwiz/ewu-ext/releases" id="updateBtn" target="_blank" class="btn-update">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Download &amp; Install Update
+      </a>
+
+      <p class="footer-note">After updating, reload your portal tab to continue using all unlocked features.</p>
+
+      <div class="footer-links">
+        <a href="https://t.me/AftabKabir" target="_blank">Contact Support</a>
+        <span style="color:rgba(255,255,255,0.2);">&bull;</span>
+        <a href="https://github.com/starkxxxwiz/ewu-ext" target="_blank">GitHub Releases</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="update.js"></script>
+</body>
+</html>

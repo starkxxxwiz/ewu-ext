@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "EWU Buddy",
+  "version": "1.2.0",
+  "description": "Smart student assistant for East West University portal. Auto-calculates login captcha, generates class routine timetables, and enhances online advising and course planning.",
+
+  "permissions": [
+    "storage",
+    "activeTab",
+    "alarms"
+  ],
+
+  "host_permissions": [
+    "https://portal.ewubd.edu/*",
+    "https://www.ewubd.edu/*",
+    "https://*.workers.dev/*"
+  ],
+
+  "background": {
+    "service_worker": "background/background.js"
+  },
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://portal.ewubd.edu/*"
+      ],
+      "js": [
+        "lib/html2canvas.min.js",
+        "lib/jspdf.umd.min.js",
+        "lib/pdf.min.js",
+        "lib/pdf.worker.min.js",
+        "content/content.js"
+      ],
+      "css": ["content/styles.css"],
+      "run_at": "document_end"
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "lib/html2canvas.min.js",
+        "lib/jspdf.umd.min.js",
+        "lib/pdf.min.js",
+        "lib/pdf.worker.min.js",
+        "content/pageHook.js",
+        "pages/activation.html",
+        "pages/update.html",
+        "pages/images/*",
+        "pages/images/features/*",
+        "icons/*"
+      ],
+      "matches": [
+        "https://portal.ewubd.edu/*"
+      ]
+    }
+  ]
+}
