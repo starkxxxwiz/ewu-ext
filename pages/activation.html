@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EWU Buddy — Welcome &amp; Onboarding</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070c18;
+      --card-bg: rgba(11, 17, 32, 0.62);
+      --card-surface: rgba(18, 28, 48, 0.48);
+      --border: rgba(255, 255, 255, 0.13);
+      --border-focus: #38bdf8;
+      --ewu-brick: #d94e34;
+      --ewu-brick-dark: #b91c1c;
+      --ewu-brick-hover: #ea580c;
+      --ewu-navy: #0f172a;
+      --ewu-blue: #0284c7;
+      --ewu-blue-subtle: rgba(2, 132, 199, 0.14);
+      --emerald: #10b981;
+      --emerald-subtle: rgba(16, 185, 129, 0.14);
+      --rose: #ef4444;
+      --rose-subtle: rgba(239, 68, 68, 0.14);
+      --amber: #f59e0b;
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg-dark);
+      color: var(--text);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Responsive Cinematic Background Slideshow */
+    .bg-slideshow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: #060b17;
+    }
+
+    .bg-slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      filter: brightness(0.95) contrast(1.06) saturate(1.1);
+      transition: opacity 1.2s ease-in-out;
+      transform: translateZ(0);
+      will-change: opacity;
+    }
+
+    .bg-slide.active {
+      opacity: 1;
+    }
+
+    .bg-slide.landscape {
+      display: block;
+    }
+    .bg-slide.portrait {
+      display: none;
+    }
+
+    @media (max-width: 768px), (orientation: portrait) {
+      .bg-slide.landscape {
+        display: none !important;
+      }
+      .bg-slide.portrait {
+        display: block !important;
+        background-position: center top;
+      }
+    }
+
+    .bg-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      background: 
+        radial-gradient(ellipse at 50% 8%, rgba(217, 78, 52, 0.16) 0%, rgba(8, 14, 28, 0.38) 50%, rgba(5, 9, 18, 0.76) 100%),
+        linear-gradient(180deg, rgba(6, 11, 23, 0.24) 0%, rgba(7, 13, 26, 0.74) 100%);
+      pointer-events: none;
+    }
+
+    /* Ambient Glow Spots - Hardware Accelerated Without Heavy Runtime Blurs */
+    .glow-orb-1 {
+      position: fixed;
+      top: 5%;
+      right: 8%;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 78, 52, 0.14) 0%, transparent 68%);
+      z-index: 1;
+      pointer-events: none;
+      transform: translateZ(0);
+      contain: strict;
+    }
+
+    .glow-orb-2 {
+      position: fixed;
+      bottom: 5%;
+      left: 8%;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(2, 132, 199, 0.14) 0%, transparent 68%);
+      z-index: 1;
+      pointer-events: none;
+      transform: translateZ(0);
+      contain: strict;
+    }
+
+    /* Page Wrapper */
+    .page-wrapper {
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Step Progress Indicator Bar */
+    .step-indicator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .step-node {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-dim);
+      transition: all 0.2s ease;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 4px 14px 4px 6px;
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      cursor: pointer;
+    }
+
+    .step-node:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #e2e8f0;
+    }
+
+    .step-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-dim);
+      transition: all 0.2s ease;
+    }
+
+    .step-node.active {
+      color: #ffffff;
+      border-color: rgba(217, 78, 52, 0.5);
+      background: rgba(217, 78, 52, 0.2);
+      box-shadow: 0 0 16px rgba(217, 78, 52, 0.28);
+    }
+
+    .step-node.active .step-dot {
+      background: linear-gradient(135deg, var(--ewu-brick), var(--ewu-brick-dark));
+      border-color: #fda4af;
+      color: #ffffff;
+    }
+
+    .step-node.completed {
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.3);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .step-node.completed .step-dot {
+      background: var(--emerald-subtle);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: var(--emerald);
+    }
+
+    .step-line {
+      flex: 1;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      max-width: 32px;
+      transition: background 0.2s ease;
+    }
+
+    .step-line.active {
+      background: linear-gradient(90deg, var(--ewu-brick), #0284c7);
+    }
+
+    /* Main Container Card (Adaptive Width) */
+    .onboard-card {
+      background: rgba(11, 17, 32, 0.62);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 
+        0 24px 50px -10px rgba(0, 0, 0, 0.7),
+        0 0 35px rgba(217, 78, 52, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 0 24px rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      max-width: 580px;
+      width: 100%;
+      padding: 32px 28px;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      transition: max-width 0.3s cubic-bezier(0.16, 1, 0.3, 1), padding 0.25s ease;
+      transform: translateZ(0);
+    }
+
+    .onboard-card.wide-features-mode {
+      max-width: 1060px;
+      padding: 34px 34px 28px 34px;
+    }
+
+    .onboard-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #d94e34 0%, #0284c7 50%, #10b981 100%);
+      border-radius: 20px 20px 0 0;
+    }
+
+    /* Brand Header */
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 16px rgba(59, 130, 246, 0.25), 0 2px 8px rgba(0, 0, 0, 0.4);
+      border: 1.2px solid rgba(255, 255, 255, 0.14);
+      background: #0b1120;
+    }
+
+    .brand-icon-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 11px;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      background: rgba(217, 78, 52, 0.18);
+      border: 1px solid rgba(217, 78, 52, 0.4);
+      color: #fda4af;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    /* Step Container Views */
+    .step-view {
+      display: none;
+      animation: fadeInStep 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .step-view.active {
+      display: block;
+    }
+
+    @keyframes fadeInStep {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Section Titles */
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 5px;
+      letter-spacing: -0.2px;
+    }
+
+    .section-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Terms Summary Cards */
+    .terms-summary-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .terms-card-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      background: rgba(18, 28, 48, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #f1f5f9;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: all 0.15s ease;
+    }
+
+    .terms-card-item:hover {
+      border-color: rgba(217, 78, 52, 0.35);
+      background: rgba(22, 35, 62, 0.65);
+    }
+
+    .terms-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(217, 78, 52, 0.15);
+      border: 1px solid rgba(217, 78, 52, 0.3);
+      color: #fda4af;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Expandable Full Terms */
+    .full-terms-box {
+      display: none;
+      background: rgba(7, 12, 24, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+      max-height: 200px;
+      overflow-y: auto;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+
+    .full-terms-box::-webkit-scrollbar { width: 4px; }
+    .full-terms-box::-webkit-scrollbar-track { background: transparent; }
+    .full-terms-box::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 4px; }
+
+    .full-terms-box h4 {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fda4af;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+    .full-terms-box h4:first-child { margin-top: 0; }
+
+    .btn-expand-terms {
+      background: transparent;
+      border: none;
+      color: #38bdf8;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 16px;
+      transition: color 0.15s ease;
+    }
+    .btn-expand-terms:hover {
+      color: #7dd3fc;
+      text-decoration: underline;
+    }
+
+    .acceptance-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(217, 78, 52, 0.12);
+      border: 1px solid rgba(217, 78, 52, 0.3);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .acceptance-row:hover {
+      background: rgba(217, 78, 52, 0.18);
+      border-color: rgba(217, 78, 52, 0.45);
+    }
+
+    .acceptance-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: #d94e34;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .acceptance-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       OVERHAULED RESPONSIVE FEATURES GRID (Step 2)
+       ========================================================================== */
+    .features-grid-container {
+      max-height: min(600px, calc(80vh - 180px));
+      overflow-y: auto;
+      padding-right: 6px;
+      margin: 18px 0 24px 0;
+      scroll-behavior: smooth;
+    }
+
+    .features-grid-container::-webkit-scrollbar { width: 5px; }
+    .features-grid-container::-webkit-scrollbar-track { background: transparent; }
+    .features-grid-container::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 4px; }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 880px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      .onboard-card.wide-features-mode {
+        padding: 24px 20px;
+      }
+    }
+
+    .feature-card {
+      background: rgba(15, 23, 42, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+      position: relative;
+      overflow: hidden;
+      contain: content;
+      transform: translateZ(0);
+      backdrop-filter: blur(10px) saturate(150%);
+      -webkit-backdrop-filter: blur(10px) saturate(150%);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .feature-card:hover {
+      border-color: rgba(217, 78, 52, 0.45);
+      background: rgba(20, 32, 58, 0.72);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 18px rgba(217, 78, 52, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .feature-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .feature-card-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(217, 78, 52, 0.18);
+      border: 1px solid rgba(217, 78, 52, 0.35);
+      color: #fda4af;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feature-card-title-group {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .feature-card-title {
+      font-size: 13.8px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .feature-card-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 2px 7px;
+      border-radius: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* Enhanced Feature Image Frame */
+    .feature-img-frame {
+      width: 100%;
+      height: 165px;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      background: rgba(9, 14, 26, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: zoom-in;
+    }
+
+    .feature-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+    }
+
+    .feature-card:hover .feature-img {
+      transform: scale(1.04);
+      filter: brightness(1.05);
+    }
+
+    .feature-img-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 6px 10px;
+      background: linear-gradient(180deg, transparent 0%, rgba(5, 9, 18, 0.85) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0.9;
+      transition: opacity 0.2s ease;
+    }
+
+    .feature-img-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .feature-img-tag svg {
+      color: #38bdf8;
+    }
+
+    .feature-card-desc {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .feature-tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .feature-chip {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #94a3b8;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 2px 8px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .feature-chip::before {
+      content: '•';
+      color: #d94e34;
+      font-size: 12px;
+    }
+
+    /* Interactive Math Captcha Showcase Card */
+    .captcha-showcase {
+      width: 100%;
+      height: 165px;
+      border-radius: 10px;
+      background: radial-gradient(circle at 50% 35%, rgba(217, 78, 52, 0.14) 0%, rgba(8, 14, 26, 0.72) 75%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px;
+      position: relative;
+    }
+
+    .captcha-demo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1.5px solid rgba(56, 189, 248, 0.4);
+      padding: 8px 16px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), 0 0 15px rgba(56, 189, 248, 0.2);
+    }
+
+    .captcha-math-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #38bdf8;
+      letter-spacing: 1px;
+    }
+
+    .captcha-arrow {
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    .captcha-solution {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 800;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .captcha-status-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: #34d399;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .feature-tip {
+      font-size: 11.2px;
+      line-height: 1.45;
+      color: #93c5fd;
+      background: rgba(30, 58, 138, 0.25);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      padding: 6px 10px;
+      border-radius: 7px;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .feature-tip svg {
+      color: #60a5fa;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .features-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    /* Lightbox Modal */
+    .img-lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(3, 7, 18, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 999999;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .img-lightbox.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .img-lightbox-card {
+      max-width: 95vw;
+      max-height: 90vh;
+      background: rgba(9, 14, 26, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      animation: zoomInLight 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes zoomInLight {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .lightbox-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .lightbox-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .lightbox-close {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 20px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .lightbox-close:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .lightbox-img {
+      max-width: 90vw;
+      max-height: calc(85vh - 50px);
+      object-fit: contain;
+      display: block;
+      background: #000000;
+    }
+
+    /* License Input Form */
+    .input-group {
+      margin-bottom: 18px;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fda4af;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 7px;
+    }
+
+    .license-input-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .license-input {
+      width: 100%;
+      padding: 13px 16px;
+      background: rgba(8, 14, 26, 0.65);
+      border: 1.5px solid rgba(217, 78, 52, 0.35);
+      border-radius: 11px;
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-align: center;
+      outline: none;
+      transition: all 0.15s ease;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .license-input:focus {
+      border-color: #f97316;
+      box-shadow: 0 0 0 3px rgba(217, 78, 52, 0.25), inset 0 2px 4px rgba(0, 0, 0, 0.4);
+      background: rgba(10, 18, 34, 0.85);
+    }
+
+    .license-input::placeholder {
+      color: #475569;
+      letter-spacing: 1.2px;
+      font-weight: 500;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #d94e34 0%, #b91c1c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 11px;
+      color: #ffffff;
+      font-size: 13.8px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+      touch-action: manipulation;
+      box-shadow: 0 4px 14px -2px rgba(185, 28, 28, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px -2px rgba(234, 88, 12, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px -2px rgba(185, 28, 28, 0.4);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 11px 16px;
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 11px;
+      color: #cbd5e1;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(51, 65, 85, 0.85);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .btn-support {
+      display: inline-flex;
+      width: auto;
+      margin-top: 6px;
+      padding: 8px 16px;
+      color: #fda4af;
+      background: rgba(217, 78, 52, 0.14);
+      border: 1px solid rgba(217, 78, 52, 0.32);
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn-support:hover {
+      background: rgba(217, 78, 52, 0.24);
+      color: #ffffff;
+      border-color: rgba(217, 78, 52, 0.5);
+    }
+
+    /* Spinner */
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Status Messages */
+    .status-box {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 12.8px;
+      line-height: 1.5;
+      margin-top: 14px;
+      text-align: center;
+      animation: fadeInStep 0.2s ease forwards;
+    }
+
+    .status-box.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .status-box.success {
+      display: block;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+
+    /* ==========================================================================
+       MODERN ANIMATED SUCCESS CHECKMARK (Step 4)
+       ========================================================================== */
+    .success-checkmark-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 18px auto;
+    }
+
+    .success-checkmark-badge {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 40%, rgba(16, 185, 129, 0.24) 0%, rgba(6, 78, 59, 0.15) 75%, rgba(15, 23, 42, 0.85) 100%);
+      border: 1.5px solid rgba(16, 185, 129, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 30px rgba(16, 185, 129, 0.3), inset 0 0 16px rgba(16, 185, 129, 0.18);
+      transform: scale(0.7);
+      opacity: 0;
+      animation: checkBadgePop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1.2) forwards, checkGlowPulse 2.8s ease-in-out 0.9s infinite alternate;
+    }
+
+    .success-checkmark-svg {
+      display: block;
+      overflow: visible;
+    }
+
+    .checkmark-track {
+      stroke: rgba(16, 185, 129, 0.2);
+    }
+
+    .checkmark-circle-animated {
+      stroke-dasharray: 214;
+      stroke-dashoffset: 214;
+      transform-origin: 50% 50%;
+      transform: rotate(-90deg);
+      animation: drawCheckCircle 0.6s cubic-bezier(0.65, 0, 0.45, 1) 0.15s forwards;
+    }
+
+    .checkmark-check-animated {
+      stroke-dasharray: 52;
+      stroke-dashoffset: 52;
+      animation: drawCheckMark 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.65s forwards;
+    }
+
+    @keyframes checkBadgePop {
+      0% { transform: scale(0.6); opacity: 0; }
+      75% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes drawCheckCircle {
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes drawCheckMark {
+      100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes checkGlowPulse {
+      0% {
+        box-shadow: 0 0 25px rgba(16, 185, 129, 0.25), inset 0 0 12px rgba(16, 185, 129, 0.12);
+        border-color: rgba(16, 185, 129, 0.4);
+      }
+      100% {
+        box-shadow: 0 0 42px rgba(16, 185, 129, 0.48), 0 0 18px rgba(52, 211, 153, 0.32), inset 0 0 22px rgba(16, 185, 129, 0.24);
+        border-color: rgba(52, 211, 153, 0.7);
+      }
+    }
+
+    .sub-meta-box {
+      background: rgba(15, 23, 42, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 12.5px;
+      text-align: left;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .sub-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cinematic Background Slideshow -->
+  <div class="bg-slideshow" id="bgSlideshow">
+    <div class="bg-slide landscape active" style="background-image: url('images/ewu_campus_front.jpg');"></div>
+    <div class="bg-slide landscape motion-zoom-out" style="background-image: url('images/ewu_campus_aerial.jpg');"></div>
+    <div class="bg-slide landscape motion-pan-right" style="background-image: url('images/ewu_campus_day.jpg');"></div>
+    <div class="bg-slide landscape" style="background-image: url('images/ewu_campus_plaza.jpg');"></div>
+    <div class="bg-slide landscape motion-zoom-out" style="background-image: url('images/ewu_campus_facade.jpg');"></div>
+    <div class="bg-slide landscape motion-pan-right" style="background-image: url('images/ewu_campus_sunset.jpg');"></div>
+    <div class="bg-slide landscape" style="background-image: url('images/ewu_campus_exhibition.jpg');"></div>
+
+    <div class="bg-slide portrait active" style="background-image: url('images/ewu_campus_entrance_portrait.jpg');"></div>
+    <div class="bg-slide portrait motion-zoom-out" style="background-image: url('images/ewu_campus_day_portrait.jpg');"></div>
+    <div class="bg-slide portrait motion-pan-right" style="background-image: url('images/ewu_campus_exhibition_portrait.jpg');"></div>
+  </div>
+
+  <div class="bg-overlay"></div>
+  <div class="glow-orb-1"></div>
+  <div class="glow-orb-2"></div>
+
+  <!-- Page Main Content -->
+  <div class="page-wrapper">
+    
+    <!-- Step Progress Indicator -->
+    <div class="step-indicator" id="stepIndicator">
+      <div class="step-node active" id="nodeStep1">
+        <span class="step-dot">1</span>
+        <span>Terms</span>
+      </div>
+      <div class="step-line" id="lineStep1"></div>
+      <div class="step-node" id="nodeStep2">
+        <span class="step-dot">2</span>
+        <span>Features</span>
+      </div>
+      <div class="step-line" id="lineStep2"></div>
+      <div class="step-node" id="nodeStep3">
+        <span class="step-dot">3</span>
+        <span>Licence</span>
+      </div>
+    </div>
+
+    <!-- Main Card -->
+    <div class="onboard-card" id="onboardCard">
+      <div class="brand-header">
+        <div class="brand-icon">
+          <img src="../icons/icon128.png" alt="EWU Buddy Icon" class="brand-icon-img" />
+        </div>
+        <div>
+          <h1 class="brand-title">
+            EWU Buddy
+            <span class="brand-badge">v1.2</span>
+          </h1>
+          <div class="brand-sub">East West University &bull; Student Assistant</div>
+        </div>
+      </div>
+
+      <!-- ==================== STEP 1: TERMS & CONDITIONS ==================== -->
+      <div class="step-view active" id="viewStep1Terms">
+        <h2 class="section-title">Terms &amp; Conditions</h2>
+        <p class="section-desc">
+          Please read and accept these simple terms before using EWU Buddy.
+        </p>
+
+        <div class="terms-summary-grid">
+          <div class="terms-card-item">
+            <div class="terms-icon" style="background:rgba(245,158,11,0.18); border-color:rgba(245,158,11,0.35); color:#fcd34d;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div><strong>Active Beta / Testing Mode:</strong> EWU Buddy is currently in beta testing. Features may occasionally have bugs or undergo changes as university portal layouts evolve.</div>
+          </div>
+          <div class="terms-card-item">
+            <div class="terms-icon" style="background:rgba(239,68,68,0.18); border-color:rgba(239,68,68,0.35); color:#fda4af;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            </div>
+            <div><strong>Developer Not Responsible:</strong> If using this extension causes any issue with your advising, course registration, or university portal functions, the owner/developer is not responsible. You remain solely responsible for verifying your course enrollment.</div>
+          </div>
+          <div class="terms-card-item">
+            <div class="terms-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <div><strong>Student Productivity Companion:</strong> Built independently to help you plan semester schedules, view clean weekly timetables, and navigate the portal with ease.</div>
+          </div>
+          <div class="terms-card-item">
+            <div class="terms-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div><strong>100% Client-Side Privacy:</strong> Your portal passwords, academic records, and personal information are never collected or sent to remote servers. All data stays strictly in your browser.</div>
+          </div>
+          <div class="terms-card-item">
+            <div class="terms-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div><strong>University Compliance:</strong> You agree to follow official East West University guidelines, portal rules, and academic integrity policies at all times.</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-expand-terms" id="btnToggleFullTerms">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          <span id="expandTermsText">Show Detailed Terms &amp; Conditions</span>
+        </button>
+
+        <div class="full-terms-box" id="fullTermsBox">
+          <h4>1. Beta &amp; Testing Status</h4>
+          <p>EWU Buddy is an independent productivity tool currently in active beta and testing mode. While we work hard to make everything work smoothly, features may occasionally experience glitches or require updates when the official university portal undergoes structural or backend changes.</p>
+          
+          <h4>2. Complete Limitation of Developer Liability</h4>
+          <p>By using EWU Buddy, you expressly acknowledge and agree that <strong>the owner, creator, and developers of this software accept zero liability and are not responsible for any issues, errors, missed advising slots, failed course selections, time clashes, dropped sections, or portal malfunctions</strong> that may occur while using the extension. You are always responsible for double-checking and confirming your official registration directly on the East West University portal.</p>
+          
+          <h4>3. Independent Utility &amp; University Non-Affiliation</h4>
+          <p>EWU Buddy is created independently to assist students and is not officially affiliated with, endorsed by, or operated by East West University.</p>
+          
+          <h4>4. Local Storage, Privacy &amp; Security</h4>
+          <p>Your privacy is strictly respected. Your student credentials, passwords, and private academic data are never collected, logged, or transmitted anywhere. All routine plans and custom settings are stored 100% locally in your browser's private storage.</p>
+          
+          <h4>5. Ethical Use &amp; Academic Integrity</h4>
+          <p>You agree to use EWU Buddy strictly for personal educational convenience and in full compliance with East West University's codes of conduct and academic integrity.</p>
+        </div>
+
+        <label class="acceptance-row" for="chkAcceptTerms">
+          <input type="checkbox" id="chkAcceptTerms" />
+          <span class="acceptance-label">I have read and agree to the Terms &amp; Conditions</span>
+        </label>
+
+        <button type="button" id="btnNextToFeatures" class="btn-primary" disabled>
+          <span>Next: Features &amp; Capabilities</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+
+      <!-- ==================== STEP 2: OVERHAULED RESPONSIVE FEATURES & GRID ==================== -->
+      <div class="step-view" id="viewStep2Features">
+        <h2 class="section-title">Features &amp; Capabilities</h2>
+        <p class="section-desc">
+          Explore the smart suite of tools designed to elevate your daily East West University student portal experience.
+        </p>
+
+        <div class="features-grid-container">
+          <div class="features-grid">
+            
+            <!-- Feature 1: 10-Column Advising Suite -->
+            <div class="feature-card">
+              <div class="feature-card-header">
+                <div class="feature-card-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h4M6 12h4M6 16h4M14 8h4M14 12h4M14 16h4"/></svg>
+                </div>
+                <div class="feature-card-title-group">
+                  <div class="feature-card-title">10-Column Advising Suite</div>
+                </div>
+                <span class="feature-card-badge">Live Advising</span>
+              </div>
+              
+              <div class="feature-img-frame" data-lightbox-src="images/features/OnlineAdvising.png" data-lightbox-title="10-Column Live Advising Suite">
+                <img src="images/features/OnlineAdvising.png" alt="10-Column Advising Suite" class="feature-img" loading="lazy" decoding="async" width="460" height="165" />
+                <div class="feature-img-overlay">
+                  <span class="feature-img-tag">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    Live Portal View
+                  </span>
+                  <span style="font-size:10px; color:#38bdf8; font-weight:700;">Click to Zoom</span>
+                </div>
+              </div>
+
+              <p class="feature-card-desc">
+                Enriches the online advising table with real-time seats left, color heatmaps, faculty initials, section timings, room numbers, and one-click PDF course exports.
+              </p>
+
+              <div class="feature-tip">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                <span><strong>Quick Tip:</strong> Press <kbd style="background:rgba(0,0,0,0.4);padding:1px 5px;border-radius:4px;border:1px solid rgba(255,255,255,0.2);">Ctrl + K</kbd> on the advising portal to filter courses or faculty initials instantly.</span>
+              </div>
+
+              <div class="feature-tags-wrap">
+                <span class="feature-chip">Live Seat Heatmap</span>
+                <span class="feature-chip">Total Courses Counter</span>
+                <span class="feature-chip">Instant Search (Ctrl+K)</span>
+                <span class="feature-chip">PDF Export</span>
+              </div>
+            </div>
+
+            <!-- Feature 2: Routine Generator & Calendar Sync -->
+            <div class="feature-card">
+              <div class="feature-card-header">
+                <div class="feature-card-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <div class="feature-card-title-group">
+                  <div class="feature-card-title">Routine Generator &amp; Calendar</div>
+                </div>
+                <span class="feature-card-badge">Timetable</span>
+              </div>
+              
+              <div class="feature-img-frame" data-lightbox-src="images/features/ClassSchedule.png" data-lightbox-title="Weekly Routine &amp; Calendar Export">
+                <img src="images/features/ClassSchedule.png" alt="Weekly Routine Generator" class="feature-img" loading="lazy" decoding="async" width="460" height="165" />
+                <div class="feature-img-overlay">
+                  <span class="feature-img-tag">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                    Routine Grid
+                  </span>
+                  <span style="font-size:10px; color:#38bdf8; font-weight:700;">Click to Zoom</span>
+                </div>
+              </div>
+
+              <p class="feature-card-desc">
+                Converts your enrolled courses into an aesthetic weekly timetable with HD PNG/PDF downloads and official Academic Calendar (.ics) sync for Google &amp; Apple Calendar.
+              </p>
+
+              <div class="feature-tip">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                <span><strong>Quick Tip:</strong> Download the <strong>.ics file</strong> to automatically import your class schedule with official holidays into your mobile calendar.</span>
+              </div>
+
+              <div class="feature-tags-wrap">
+                <span class="feature-chip">Weekly Routine Grid</span>
+                <span class="feature-chip">Google &amp; Apple Calendar (.ics)</span>
+                <span class="feature-chip">HD PNG &amp; PDF</span>
+                <span class="feature-chip">Holiday Aware</span>
+              </div>
+            </div>
+
+            <!-- Feature 3: Offline Advising & Course Planner -->
+            <div class="feature-card">
+              <div class="feature-card-header">
+                <div class="feature-card-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                </div>
+                <div class="feature-card-title-group">
+                  <div class="feature-card-title">Offline Course Planner &amp; Clash Simulator</div>
+                </div>
+                <span class="feature-card-badge">Planner</span>
+              </div>
+              
+              <div class="feature-img-frame" data-lightbox-src="images/features/CoursePlanner.png" data-lightbox-title="Offline Course Planner &amp; Clash Simulator">
+                <img src="images/features/CoursePlanner.png" alt="Offline Course Planner" class="feature-img" loading="lazy" decoding="async" width="460" height="165" />
+                <div class="feature-img-overlay">
+                  <span class="feature-img-tag">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+                    Clash Simulator
+                  </span>
+                  <span style="font-size:10px; color:#38bdf8; font-weight:700;">Click to Zoom</span>
+                </div>
+              </div>
+
+              <p class="feature-card-desc">
+                Simulate multiple schedule combinations before advising begins. Features drag-and-drop course picking, credit limit tracking, and automatic time overlap detection.
+              </p>
+
+              <div class="feature-tip">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                <span><strong>Quick Tip:</strong> Drag courses into your semester plan to instantly test whether lecture or lab slots conflict with each other.</span>
+              </div>
+
+              <div class="feature-tags-wrap">
+                <span class="feature-chip">Time Clash Prevention</span>
+                <span class="feature-chip">Drag &amp; Drop Workflow</span>
+                <span class="feature-chip">Credit Limit Monitor</span>
+                <span class="feature-chip">Live Schedule Preview</span>
+              </div>
+            </div>
+
+            <!-- Feature 4: Offered Courses Catalog -->
+            <div class="feature-card">
+              <div class="feature-card-header">
+                <div class="feature-card-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                </div>
+                <div class="feature-card-title-group">
+                  <div class="feature-card-title">Offered Courses Catalog</div>
+                </div>
+                <span class="feature-card-badge">Catalog</span>
+              </div>
+              
+              <div class="feature-img-frame" data-lightbox-src="images/features/OfferedCourse.png" data-lightbox-title="Offered Courses Catalog &amp; Sticky Headers">
+                <img src="images/features/OfferedCourse.png" alt="Offered Courses Catalog" class="feature-img" loading="lazy" decoding="async" width="460" height="165" />
+                <div class="feature-img-overlay">
+                  <span class="feature-img-tag">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+                    Sticky Catalog
+                  </span>
+                  <span style="font-size:10px; color:#38bdf8; font-weight:700;">Click to Zoom</span>
+                </div>
+              </div>
+
+              <p class="feature-card-desc">
+                Browse semester offerings effortlessly with sticky headers that stay pinned as you scroll, live seat counts, and instant department or instructor search.
+              </p>
+
+              <div class="feature-tip">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                <span><strong>Quick Tip:</strong> Click any faculty initial to compose a direct email or export filtered department courses into a clean PDF document.</span>
+              </div>
+
+              <div class="feature-tags-wrap">
+                <span class="feature-chip">Sticky Navigation</span>
+                <span class="feature-chip">Department Filtering</span>
+                <span class="feature-chip">Faculty Email Links</span>
+                <span class="feature-chip">Instant PDF Print</span>
+              </div>
+            </div>
+
+            <!-- Feature 5: Recommended Courses & Degree Flow -->
+            <div class="feature-card">
+              <div class="feature-card-header">
+                <div class="feature-card-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <div class="feature-card-title-group">
+                  <div class="feature-card-title">Recommended &amp; Degree Roadmap</div>
+                </div>
+                <span class="feature-card-badge">Degree Track</span>
+              </div>
+              
+              <div class="feature-img-frame" data-lightbox-src="images/features/RecommendedCourse.png" data-lightbox-title="Recommended Courses &amp; Prerequisite Insights">
+                <img src="images/features/RecommendedCourse.png" alt="Recommended Courses &amp; Degree Flow" class="feature-img" loading="lazy" decoding="async" width="460" height="165" />
+                <div class="feature-img-overlay">
+                  <span class="feature-img-tag">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+                    Flowchart
+                  </span>
+                  <span style="font-size:10px; color:#38bdf8; font-weight:700;">Click to Zoom</span>
+                </div>
+              </div>
+
+              <p class="feature-card-desc">
+                Access flowchart recommendations, prerequisite chains, and retake opportunities cleanly structured in tabbed views for informed decision-making.
+              </p>
+
+              <div class="feature-tip">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                <span><strong>Quick Tip:</strong> Verify prerequisite requirements in advance and identify retake options for GPA enhancement.</span>
+              </div>
+
+              <div class="feature-tags-wrap">
+                <span class="feature-chip">Prerequisite Guide</span>
+                <span class="feature-chip">Retake / D+ Tracking</span>
+                <span class="feature-chip">Degree Progress</span>
+                <span class="feature-chip">Tabbed Advising View</span>
+              </div>
+            </div>
+
+            <!-- Feature 6: Automated Login Captcha Solver -->
+            <div class="feature-card">
+              <div class="feature-card-header">
+                <div class="feature-card-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <div class="feature-card-title-group">
+                  <div class="feature-card-title">Instant Math Captcha Helper</div>
+                </div>
+                <span class="feature-card-badge">Fast Login</span>
+              </div>
+              
+              <div class="captcha-showcase">
+                <div class="captcha-demo-pill">
+                  <span class="captcha-math-text">7 + 12 = ?</span>
+                  <span class="captcha-arrow">&rarr;</span>
+                  <span class="captcha-solution">19</span>
+                </div>
+                <div class="captcha-status-pill">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                  Instant 1-Click Verification
+                </div>
+              </div>
+
+              <p class="feature-card-desc">
+                Automatically detects and calculates math security challenges on the student portal login page with customizable delay for seamless access.
+              </p>
+
+              <div class="feature-tip">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                <span><strong>Quick Tip:</strong> You can adjust the auto-fill delay or toggle automatic submission in the extension settings popup.</span>
+              </div>
+
+              <div class="feature-tags-wrap">
+                <span class="feature-chip">Instant Math Solver</span>
+                <span class="feature-chip">Auto-Fill Delay Control</span>
+                <span class="feature-chip">100% Client-Side</span>
+                <span class="feature-chip">Safe &amp; Secure</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Onboarding Navigation (First-Time Setup) -->
+        <div class="features-nav-bar" id="featuresOnboardingNav">
+          <button type="button" id="btnBackToTerms" class="btn-secondary" style="width:auto; padding:12px 20px;">
+            &larr; Back to Terms
+          </button>
+          <button type="button" id="btnNextToActivation" class="btn-primary" style="flex:1;">
+            <span>Next: Licence Activation</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+
+        <!-- Standalone Navigation (Settings -> View Features) -->
+        <div class="features-nav-bar" id="featuresStandaloneNav" style="display:none;">
+          <button type="button" id="btnStandalonePortal" class="btn-primary" style="flex:1; background: linear-gradient(135deg, #059669 0%, #0284c7 100%);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Launch Student Portal
+          </button>
+          <button type="button" id="btnStandaloneLicense" class="btn-secondary" style="width:auto; padding:12px 20px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Manage Licence
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== STEP 3: LICENCE ACTIVATION ==================== -->
+      <div class="step-view" id="viewStep3Activation">
+        <h2 class="section-title">Licence Activation</h2>
+        <p class="section-desc">
+          Enter your 16-character licence key to unlock all smart tools on the student portal.
+        </p>
+
+        <form id="activationForm">
+          <div class="input-group">
+            <label class="input-label" for="licenseKey">Licence Key</label>
+            <div class="license-input-wrapper">
+              <input type="text" id="licenseKey" class="license-input" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" required spellcheck="false" maxlength="24">
+            </div>
+          </div>
+
+          <button type="submit" id="btnActivate" class="btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 2l-2 2m-1.5 1.5L14 9m-1.5 1.5L10 13l-4 4-4-4 4-4 2.5-2.5m1.5-1.5L16.5 3.5 18 2z"/><circle cx="7.5" cy="16.5" r="1.5"/></svg>
+            <span id="btnText">Verify &amp; Activate Licence</span>
+            <div id="btnSpinner" class="spinner" style="display:none;"></div>
+          </button>
+        </form>
+
+        <div id="statusBox" class="status-box"></div>
+
+        <div id="cancelChangeWrap" style="display:none; margin-top: 10px; text-align: center;">
+          <button type="button" id="btnCancelChange" class="btn-secondary">&larr; Cancel &amp; Keep Current Licence</button>
+        </div>
+
+        <div style="font-size: 12px; margin-top: 20px; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 14px; color: var(--text-muted);">
+          Need a licence key? <br/>
+          <button type="button" id="btnGetLicensePage" class="btn-support">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Contact Developer (@AftabKabir)
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== STEP 4: EXTENSION READY (SUBSCRIBED VIEW) ==================== -->
+      <div class="step-view" id="viewStep4Ready" style="text-align:center;">
+        <div class="success-checkmark-wrapper" id="successCheckmark">
+          <div class="success-checkmark-badge">
+            <svg class="success-checkmark-svg" viewBox="0 0 80 80" width="80" height="80">
+              <circle class="checkmark-track" cx="40" cy="40" r="34" fill="none" stroke-width="4"></circle>
+              <circle class="checkmark-circle-animated" cx="40" cy="40" r="34" fill="none" stroke="#10b981" stroke-width="4.5" stroke-linecap="round"></circle>
+              <polyline class="checkmark-check-animated" points="25 41.5 35.5 52 56 31" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+            </svg>
+          </div>
+        </div>
+        
+        <h2 style="font-size:19px; font-weight:700; color:#ffffff; margin-bottom:5px;">
+          Extension Ready &amp; Active
+        </h2>
+        <p style="color:var(--text-muted); font-size:12.8px; line-height:1.55; margin-bottom:18px;">
+          Your licence key is authorized and all EWU Buddy tools are active.
+        </p>
+
+        <div class="sub-meta-box">
+          <div class="sub-meta-row">
+            <strong style="color:var(--text-dim);">Licence Prefix:</strong>
+            <span id="subKeyPrefix" style="font-family:'JetBrains Mono',monospace; color:#fda4af; font-weight:700;">XXXX-...</span>
+          </div>
+          <div class="sub-meta-row">
+            <strong style="color:var(--text-dim);">Status:</strong>
+            <span style="color:var(--emerald); font-weight:700; display:inline-flex; align-items:center; gap:5px;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              ACTIVE
+            </span>
+          </div>
+          <div class="sub-meta-row">
+            <strong style="color:var(--text-dim);">Validity:</strong>
+            <span id="subExpiryText" style="color:#cbd5e1; font-weight:600;">Lifetime Access</span>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:9px;">
+          <button type="button" id="btnVisitPortal" class="btn-primary" style="background: linear-gradient(135deg, #059669 0%, #0284c7 100%);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            Launch Student Portal
+          </button>
+
+          <button type="button" id="btnViewFeaturesGuide" class="btn-secondary" style="background: rgba(99,102,241,0.14); border-color: rgba(99,102,241,0.32); color: #818cf8;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            View Features &amp; Capabilities
+          </button>
+
+          <button type="button" id="btnChangeLicense" class="btn-secondary">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-1.5 1.5L14 9m-1.5 1.5L10 13l-4 4-4-4 4-4 2.5-2.5m1.5-1.5L16.5 3.5 18 2z"/></svg>
+            Change Licence Key
+          </button>
+
+          <a href="https://t.me/AftabKabir" target="_blank" class="btn-secondary" style="font-size:12px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Contact Support
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div class="img-lightbox" id="imgLightbox">
+    <div class="img-lightbox-card">
+      <div class="lightbox-header">
+        <span class="lightbox-title" id="lightboxTitle">Feature Preview</span>
+        <button type="button" class="lightbox-close" id="lightboxClose">&times;</button>
+      </div>
+      <img src="" alt="Feature Preview" class="lightbox-img" id="lightboxImg" />
+    </div>
+  </div>
+
+  <script src="activation.js"></script>
+</body>
+</html>

@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>EWU Buddy — Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #0b0f19;
+      --bg-surface: #111827;
+      --bg-elevated: #1f2937;
+      --bg-input: #0f172a;
+      
+      --border: rgba(255, 255, 255, 0.08);
+      --border-focus: rgba(217, 78, 52, 0.5);
+      
+      --primary: #d94e34;
+      --primary-hover: #ea580c;
+      --primary-subtle: rgba(217, 78, 52, 0.12);
+      
+      --blue: #3b82f6;
+      --emerald: #10b981;
+      --emerald-subtle: rgba(16, 185, 129, 0.12);
+      --amber: #f59e0b;
+      --rose: #ef4444;
+      --rose-subtle: rgba(239, 68, 68, 0.12);
+      
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+      
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --radius-sm: 6px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      width: 380px;
+      min-height: 520px;
+      max-height: 590px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--text-main);
+      background: var(--bg-base);
+      overflow-x: hidden;
+      overflow-y: auto;
+      user-select: none;
+    }
+
+    body::-webkit-scrollbar { width: 5px; }
+    body::-webkit-scrollbar-track { background: transparent; }
+    body::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 4px; }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(11, 15, 25, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0b1120;
+      flex-shrink: 0;
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+    }
+
+    .brand-icon-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 7px;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      font-weight: 600;
+      color: #9ca3af;
+      letter-spacing: 0.3px;
+    }
+
+    .version-pill {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+    }
+
+    /* License Status Quick Bar */
+    .license-banner {
+      margin: 10px 14px 0 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .license-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    .status-dot.inactive {
+      background: var(--rose);
+    }
+
+    .status-text {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .btn-manage {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: #f1f5f9;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-manage:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    /* Search & Tab Navigation */
+    .nav-container {
+      padding: 10px 14px 0;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .search-input-wrap svg {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 7px 10px 7px 30px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      color: #ffffff;
+      font-size: 12px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--border-focus);
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .tab-bar::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      padding: 5px 10px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tab-btn.active {
+      background: var(--bg-surface);
+      color: #ffffff;
+      border-color: var(--border);
+    }
+
+    /* Content Body */
+    .content-body {
+      padding: 10px 14px 14px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fda4af;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin: 10px 0 6px 2px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .setting-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      transition: border-color 0.15s ease;
+    }
+
+    .setting-card:hover {
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .card-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .card-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+
+    .card-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Sub items */
+    .card-sub-items {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sub-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding: 2px 0;
+    }
+
+    /* Form Controls */
+    .modern-switch {
+      position: relative;
+      display: inline-block;
+      width: 36px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .modern-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #374151;
+      border-radius: 20px;
+      transition: all 0.2s ease;
+    }
+
+    .switch-slider::before {
+      position: absolute;
+      content: "";
+      height: 14px;
+      width: 14px;
+      left: 3px;
+      bottom: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      transition: all 0.2s ease;
+    }
+
+    .modern-switch input:checked + .switch-slider {
+      background: var(--primary);
+    }
+
+    .modern-switch input:checked + .switch-slider::before {
+      transform: translateX(16px);
+    }
+
+    .modern-select {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: #ffffff;
+      font-size: 11.5px;
+      padding: 3px 7px;
+      outline: none;
+    }
+
+    .modern-number-input, .modern-text-input {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: #ffffff;
+      font-size: 11.5px;
+      padding: 4px 8px;
+      outline: none;
+      width: 65px;
+      text-align: right;
+    }
+
+    .modern-text-input {
+      width: 130px;
+      text-align: left;
+    }
+
+    /* Buttons */
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .btn-action {
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-action:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-danger {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.25);
+    }
+
+    .btn-danger:hover {
+      background: var(--rose-subtle);
+      border-color: var(--rose);
+      color: #ffffff;
+    }
+
+    /* Empty state */
+    .empty-state {
+      padding: 30px 16px;
+      text-align: center;
+      color: var(--text-dim);
+    }
+
+    .empty-state svg {
+      color: var(--text-dim);
+      margin-bottom: 8px;
+    }
+
+    .empty-state-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      background: #090d16;
+      text-align: center;
+      font-size: 10.5px;
+      color: var(--text-dim);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      padding: 6px 14px;
+      background: var(--bg-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 999;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    /* Beta Badge */
+    .beta-badge {
+      font-size: 9px;
+      font-weight: 800;
+      color: #f59e0b;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 1px 5px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      line-height: 1.2;
+    }
+
+    /* Modal Overlay & Dialog */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(3, 7, 18, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: fadeInModal 0.18s ease forwards;
+    }
+
+    @keyframes fadeInModal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-dialog {
+      background: rgba(17, 24, 39, 0.96);
+      border: 1.5px solid rgba(245, 158, 11, 0.4);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.85), 0 0 25px rgba(245, 158, 11, 0.18);
+      padding: 18px 16px 14px;
+      width: 100%;
+      max-width: 330px;
+      text-align: center;
+      animation: scaleInModal 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes scaleInModal {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1.5px solid rgba(245, 158, 11, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 13.8px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+      letter-spacing: -0.2px;
+    }
+
+    .modal-desc {
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+      text-align: left;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .modal-desc strong {
+      color: #f59e0b;
+    }
+
+    .modal-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-modal-cancel {
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-modal-cancel:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .btn-modal-confirm {
+      padding: 8px 10px;
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      border-radius: var(--radius-sm);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(217, 119, 6, 0.3);
+      transition: all 0.15s ease;
+    }
+
+    .btn-modal-confirm:hover {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.45);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="brand">
+      <div class="brand-icon">
+        <img src="../icons/icon128.png" alt="EWU Buddy Icon" class="brand-icon-img" />
+      </div>
+      <div>
+        <div class="brand-title">EWU Buddy</div>
+        <div class="brand-sub">Student Assistant</div>
+      </div>
+    </div>
+    <span class="version-pill">v1.2</span>
+  </div>
+
+  <!-- Quick Licence Status -->
+  <div class="license-banner">
+    <div class="license-info">
+      <span class="status-dot" id="licBadgeDot"></span>
+      <span class="status-text" id="licStatusText">Checking Licence...</span>
+    </div>
+    <button class="btn-manage" id="btnManageLicense">Manage</button>
+  </div>
+
+  <!-- Quick Filter & Tabs -->
+  <div class="nav-container">
+    <div class="search-input-wrap">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" id="settingsSearch" class="search-input" placeholder="Search settings..." autocomplete="off" spellcheck="false" />
+    </div>
+    <div class="tab-bar">
+      <button type="button" class="tab-btn active" data-tab="general">General</button>
+      <button type="button" class="tab-btn" data-tab="advising">Advising</button>
+      <button type="button" class="tab-btn" data-tab="courses">Courses</button>
+      <button type="button" class="tab-btn" data-tab="routine">Routine</button>
+      <button type="button" class="tab-btn" data-tab="login">Login</button>
+      <button type="button" class="tab-btn" data-tab="license">Licence</button>
+      <button type="button" class="tab-btn" data-tab="system">Data</button>
+    </div>
+  </div>
+
+  <!-- Content Body -->
+  <div class="content-body" id="contentBody">
+
+    <!-- GENERAL SETTINGS -->
+    <div class="setting-group" data-group="general">
+      <div class="section-title">Core Controls</div>
+
+      <div class="setting-card">
+        <div class="card-row">
+          <div class="card-info">
+            <span class="card-title">Enable EWU Buddy</span>
+            <span class="card-desc">Master switch to toggle all extension modules</span>
+          </div>
+          <label class="modern-switch">
+            <input type="checkbox" id="toggleEnabled" />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="setting-card">
+        <div class="card-row">
+          <div class="card-info">
+            <span class="card-title">Toast Notifications</span>
+            <span class="card-desc">Show non-intrusive status popups on portal</span>
+          </div>
+          <label class="modern-switch">
+            <input type="checkbox" id="toggleToast" />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top: 14px;">Feature Showcase</div>
+
+      <div class="setting-card">
+        <div class="card-row">
+          <div class="card-info">
+            <span class="card-title">View Features</span>
+            <span class="card-desc">Explore feature cards, visual guides &amp; usage tips</span>
+          </div>
+          <button type="button" class="btn-action" id="btnViewFeatures" style="padding: 6px 12px; font-size: 11.5px; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.35); color: #818cf8; white-space: nowrap;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            View Features &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADVISING -->
+    <div class="setting-group" data-group="advising" style="display:none;">
+      <div class="section-title">Offline Course Planner</div>
+
+      <div class="setting-card">
+        <div class="card-row">
+          <div class="card-info">
+            <span class="card-title">Offline Advising Planner</span>
+            <span class="card-desc">Simulate course combinations and timetable</span>
+          </div>
+          <label class="modern-switch">
+            <input type="checkbox" id="toggleAdvisingOffline" />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="card-sub-items" id="subAdvisingOffline">
+          <div class="sub-item-row">
+            <span>Recommended Courses Tab</span>
+            <label class="modern-switch">
+              <input type="checkbox" id="toggleOfflineRecommended" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div class="sub-item-row">
+            <span>Course Planner Tab</span>
+            <label class="modern-switch">
+              <input type="checkbox" id="toggleOfflinePlanner" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div class="sub-item-row">
+            <span>Max Allowed Credits</span>
+            <input type="number" id="inputPlannerCreditLimit" class="modern-number-input" min="1" max="30" step="0.5" value="15" />
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">Live Advising Portal Enhancer</div>
+
+      <div class="setting-card">
+        <div class="card-row">
+          <div class="card-info">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="card-title">Advising Table Enhancements</span>
+              <span class="beta-badge">BETA</span>
+            </div>
+            <span class="card-desc">10-column layout, real-time seat heatmaps, quick search &amp; PDF</span>
+          </div>
+          <label class="modern-switch">
+            <input type="checkbox" id="toggleAdvisingEnhancer" />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="card-sub-items" id="subAdvisingOnline">
+          <div class="sub-item-row">
+            <span>Seat Occupancy Heatmap</span>
+            <label class="modern-switch">
+              <input type="checkbox" id="toggleAdvColorLeft" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div class="sub-item-row">
+            <span>Quick Search Filter Bar</span>
+            <label class="modern-switch">
+              <input type="checkbox" id="toggleAdvSearchBox" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OFFERED COURSES -->
+    <div class="setting-group" data-group="courses" style="display:none;">
+      <div class="section-title">Offered Courses Catalog</div>
+
+      <div class="setting-card">
+        <div class="card-row">
+          <div class="card-info">
+            <span class="card-title">Offered Courses Enhancer</span>
+            <span class="card-desc">Sticky table headers, search &amp; seat heatmap</span>
+          </div>
+          <label class="modern-switch">
+            <input type="checkbox" id="toggleOfferedCourses" />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="card-sub-items" id="subOfferedCourses">
+          <div class="sub-item-row">
+            <span>Sticky Table Header</span>
+            <label class="modern-switch">
+              <input type="checkbox" id="toggleOCStickyHeader" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div class="sub-item-row">
+            <span>Seat Occupancy Heatmap</span>
+            <label class="modern-switch">
+              <input type="checkbox" id="toggleOCColorLeft" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div class="sub-item-row">
+            <span>Instant Search Filter Box</span>
+            <label class="modern-switch">
+              <input type="checkbox" id="toggleOCSearchBox" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div class="sub-item-row">
+            <span>Search Placeholder</span>
+            <input type="text" id="inputOCSearchPlaceholder" class="modern-text-input" placeholder="Search..." />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROUTINE & SCHEDULE -->
+    <div class="setting-group" data-group="routine" style="display:none;">
+      <div class="section-title">Routine Generator &amp; Calendar</div>
+
+      <div class="setting-card">
+        <div class="card-row">
+          <div class="card-info">
+            <span class="card-title">Routine Generator</span>
+            <span class="card-desc">Build weekly timetable grid, PDF &amp; Calendar (.ics)</span>
+          </div>
+          <label class="modern-switch">
+            <input type="checkbox" id="toggleRoutine" />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="card-sub-items" id="subRoutine">
+          <div class="sub-item-row">
+            <span>Compact Table Spacing</span>
+            <label class="modern-switch">
+              <input type="checkbox" id="toggleCompact" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div class="sub-item-row">
+            <span>Display University Logo</span>
+            <label class="modern-switch">
+              <input type="checkbox" id="toggleShowLogo" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div class="sub-item-row">
+            <span>Theme Palette Style</span>
+            <select id="selectBlueIntensity" class="modern-select">
+              <option value="light">Subtle Light</option>
+              <option value="medium" selected>Classic Blue</option>
+              <option value="strong">Deep Vibrant</option>
+            </select>
+          </div>
+          <div class="sub-item-row">
+            <span>Export Render Quality</span>
+            <select id="selectExportQuality" class="modern-select">
+              <option value="standard" selected>Standard (2x)</option>
+              <option value="high">Ultra-HD (3x)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">Schedule Table Enhancer</div>
+
+      <div class="setting-card">
+        <div class="card-row">
+          <div class="card-info">
+            <span class="card-title">Schedule Table Links</span>
+            <span class="card-desc">Direct faculty email links &amp; credit summaries</span>
+          </div>
+          <label class="modern-switch">
+            <input type="checkbox" id="toggleScheduleEnhancer" />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="card-sub-items" id="subScheduleEnhancer">
+          <div class="sub-item-row">
+            <span>Faculty Mailto Links</span>
+            <label class="modern-switch">
+              <input type="checkbox" id="toggleScheduleEmailLink" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div class="sub-item-row">
+            <span>Enrolled Credits Card</span>
+            <label class="modern-switch">
+              <input type="checkbox" id="toggleScheduleSummaryCard" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGIN HELPER -->
+    <div class="setting-group" data-group="login" style="display:none;">
+      <div class="section-title">Captcha Solver</div>
+
+      <div class="setting-card">
+        <div class="card-row">
+          <div class="card-info">
+            <span class="card-title">Login Captcha Solver</span>
+            <span class="card-desc">Auto-calculates the login security captcha</span>
+          </div>
+          <label class="modern-switch">
+            <input type="checkbox" id="toggleLoginHelper" />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="card-sub-items" id="subLogin">
+          <div class="sub-item-row">
+            <span>Auto-Fill on Page Load</span>
+            <label class="modern-switch">
+              <input type="checkbox" id="toggleAutoFill" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+          <div class="sub-item-row">
+            <span>Fill Delay (ms)</span>
+            <input type="number" id="inputDelay" class="modern-number-input" min="0" max="3000" step="50" value="300" />
+          </div>
+          <div class="sub-item-row">
+            <span>Debug Logging</span>
+            <label class="modern-switch">
+              <input type="checkbox" id="toggleDebug" />
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LICENCE MANAGEMENT -->
+    <div class="setting-group" data-group="license" style="display:none;">
+      <div class="section-title">Licence Details</div>
+
+      <div class="setting-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="tabLicDot" class="status-dot"></span>
+            <strong id="tabLicStatusText" style="font-size:12.5px; color:#ffffff;">Checking Status...</strong>
+          </div>
+          <span id="tabLicTypeBadge" class="version-pill" style="color:var(--emerald);">ACTIVE</span>
+        </div>
+        <div class="card-sub-items" style="display:flex; flex-direction:column; gap:6px; padding-top:4px;">
+          <div class="sub-item-row">
+            <span>Licence Prefix</span>
+            <span id="tabLicPrefix" style="font-family:var(--font-mono); font-weight:700; color:#fda4af;">XXXX-...</span>
+          </div>
+          <div class="sub-item-row">
+            <span>Access Duration</span>
+            <span id="tabLicExpiry" style="font-weight:600; color:#cbd5e1;">Lifetime Access</span>
+          </div>
+          <div class="sub-item-row">
+            <span>Device Authorization</span>
+            <span style="font-weight:600; color:var(--emerald);">Authorized on this PC</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">Manage Licence</div>
+      <div class="btn-grid">
+        <button type="button" class="btn-action" id="btnManageLicPage">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          License Manage
+        </button>
+        <button type="button" class="btn-action" id="btnChangeLicenseKey">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-1.5 1.5L14 9m-1.5 1.5L10 13l-4 4-4-4 4-4 2.5-2.5m1.5-1.5L16.5 3.5 18 2z"/></svg>
+          Change Key
+        </button>
+      </div>
+      <div style="margin-top: 8px;">
+        <button type="button" class="btn-action" id="btnRefreshLicense" style="width: 100%;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          Sync License Status
+        </button>
+      </div>
+
+      <div class="section-title" style="margin-top:14px;">Support &amp; Inquiries</div>
+      <div class="setting-card">
+        <div style="font-size:11.5px; color:var(--text-muted); line-height:1.45; margin-bottom:9px;">
+          For licence assistance, inquiries, or bug reports, contact the developer directly.
+        </div>
+        <button type="button" class="btn-action" id="btnContactSupport" style="width:100%;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Contact Developer (@AftabKabir)
+        </button>
+      </div>
+    </div>
+
+    <!-- DATA MANAGEMENT -->
+    <div class="setting-group" data-group="system" style="display:none;">
+      <div class="section-title">UI Customization</div>
+
+      <div class="setting-card">
+        <div class="card-row">
+          <div class="card-info">
+            <span class="card-title">Smooth UI Animations</span>
+            <span class="card-desc">Enable transition effects on portal elements</span>
+          </div>
+          <label class="modern-switch">
+            <input type="checkbox" id="toggleAnimations" />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="section-title">Data &amp; Presets</div>
+
+      <div class="btn-grid">
+        <button type="button" class="btn-action" id="btnExport">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Export JSON
+        </button>
+        <button type="button" class="btn-action" id="btnImport">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Import JSON
+        </button>
+      </div>
+
+      <div style="margin-top: 8px;">
+        <button type="button" class="btn-action btn-danger" id="btnReset" style="width: 100%;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          Reset to Defaults
+        </button>
+      </div>
+
+      <input type="file" id="fileImport" accept=".json" style="display:none;" />
+    </div>
+
+    <!-- Empty Search State -->
+    <div id="emptySearchState" class="empty-state" style="display:none;">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <div class="empty-state-text">No settings found matching your search</div>
+      <button type="button" class="btn-action" id="btnClearSearch" style="padding: 4px 12px; font-size: 11px;">Clear Search</button>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    East West University &bull; EWU Buddy
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Beta Feature Confirmation Modal -->
+  <div class="modal-overlay" id="betaModal" style="display:none;">
+    <div class="modal-dialog">
+      <div class="modal-icon-wrap">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </div>
+      <div class="modal-title" id="betaModalTitle">Beta Feature Confirmation</div>
+      <div class="modal-desc" id="betaModalDesc">
+        <strong>Live Online Advising Suite</strong> is currently in <strong>Beta / Testing Mode</strong>. University portal layouts or responses may change during live advising sessions.
+        <br/><br/>
+        By proceeding, you acknowledge that the developer is not responsible for any advising or course registration issues. Do you wish to enable this beta feature?
+      </div>
+      <div class="modal-btn-row">
+        <button type="button" class="btn-modal-cancel" id="btnBetaCancel">Keep Disabled</button>
+        <button type="button" class="btn-modal-confirm" id="btnBetaConfirm">Yes, Enable</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
